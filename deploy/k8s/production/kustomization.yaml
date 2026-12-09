@@ -5,6 +5,6 @@ resources:
 - ../base
 
 images:
-- digest: sha256:7cec31b8a53b2b9dca6b295ce49baace29a20ed9e662e3d610645d275f69feeb
+- digest: sha256:61559657df29d0078d55ff868a90582c777f24d391739c87ef38a35ff312c04c
   name: ghcr.io/madfam-org/foundry-scout
   newName: ghcr.io/madfam-org/foundry-scout
