@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "product": "foundry-scout",
+  "service": "server-auction-tracker",
+  "owner": "server-auction-tracker",
+  "coverage": "partial",
+  "source_revision": "07442e019ee43dd34c3b56a02682cc90c96c8c2d",
+  "observed_at": "2026-12-09T13:18:25+00:00",
+  "capabilities": [
+    {
+      "id": "auction-dashboard",
+      "label": "Examinar las subastas de servidores",
+      "job": "Revisar los anuncios desde el tablero de seguimiento.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/07442e019ee43dd34c3b56a02682cc90c96c8c2d/cmd/deal-sniper/web/index.html",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "https://sniper.madfam.io/",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/07442e019ee43dd34c3b56a02682cc90c96c8c2d/cmd/deal-sniper/web/index.html"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
