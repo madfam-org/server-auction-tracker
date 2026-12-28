@@ -4,8 +4,8 @@
   "service": "server-auction-tracker",
   "owner": "server-auction-tracker",
   "coverage": "partial",
-  "source_revision": "07442e019ee43dd34c3b56a02682cc90c96c8c2d",
-  "observed_at": "2026-12-09T13:18:25+00:00",
+  "source_revision": "8f8c84e936ea2fffc9790dc6a0c6f03f1e06e815",
+  "observed_at": "2026-12-28T08:00:17+00:00",
   "capabilities": [
     {
       "id": "auction-dashboard",
@@ -13,7 +13,7 @@
       "job": "Revisar los anuncios desde el tablero de seguimiento.",
       "audience": "platform_users",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/07442e019ee43dd34c3b56a02682cc90c96c8c2d/cmd/deal-sniper/web/index.html",
+      "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/8f8c84e936ea2fffc9790dc6a0c6f03f1e06e815/cmd/deal-sniper/web/app.js#L181-L201",
       "surfaces": [
         {
           "kind": "browser",
@@ -21,7 +21,48 @@
           "action": "read",
           "access": "platform_access",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/07442e019ee43dd34c3b56a02682cc90c96c8c2d/cmd/deal-sniper/web/index.html"
+          "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/8f8c84e936ea2fffc9790dc6a0c6f03f1e06e815/cmd/deal-sniper/web/index.html#L79-L88",
+          "first_action": "Abre Live Deals y filtra los anuncios visibles por procesador o centro de datos."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "cpu-history",
+      "label": "Consultar el historial por procesador",
+      "job": "Revisar las observaciones guardadas que coinciden con el texto del procesador. Comprueba los modelos incluidos antes de compararlos.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/8f8c84e936ea2fffc9790dc6a0c6f03f1e06e815/cmd/deal-sniper/web/app.js#L470-L484",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/history",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/8f8c84e936ea2fffc9790dc6a0c6f03f1e06e815/cmd/deal-sniper/main.go#L235-L244",
+          "setup": "En Price History, selecciona un procesador. La consulta usa cpu como filtro parcial y limit para acotar los resultados."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "market-distribution",
+      "label": "Revisar la distribución de servidores",
+      "job": "Consultar el recuento de servidores distintos observados por centro de datos durante los últimos siete días.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/8f8c84e936ea2fffc9790dc6a0c6f03f1e06e815/internal/store/sqlite.go#L534-L539",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/analytics",
+          "action": "read",
+          "access": "platform_access",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/server-auction-tracker/blob/8f8c84e936ea2fffc9790dc6a0c6f03f1e06e815/cmd/deal-sniper/main.go#L357-L363",
+          "setup": "En Analytics, consulta Datacenter Distribution. La serie dc_volume resume los registros disponibles."
         }
       ],
       "offers": []
